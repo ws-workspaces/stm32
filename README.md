@@ -26,6 +26,8 @@ $WS_ROOT/ws-workspaces/stm32/run.sh "scripts/build.sh target-debug"
 
 `run.sh` mounts the project at `/work` and `$WS_ROOT` at `/ws`, forwards `/dev/bus/usb` and `/dev/ttyACM*`/`/dev/ttyUSB*` when present, and passes host `plugdev`/`dialout` GIDs into the container.
 
+It caps container memory at half of host RAM and build jobs at one per 2 GiB of that; override with `WS_MEMORY_LIMIT` (such as `11g`) and `CMAKE_BUILD_PARALLEL_LEVEL`. The cap is per container. A command that fails because processes were killed for memory exits `86` with a `MEMORY LIMIT HIT` message; any other exit code is the command's own.
+
 ## Hardware attachment (declared)
 
 - Probe: **on-board ST-Link/V2-1** of the STM32F746G-DISCO, via USB (`0483:3752` / `0483:374b`).
