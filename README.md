@@ -4,11 +4,12 @@ The complete, containerized environment for STM32-family firmware: toolchain, fl
 
 ## Image
 
-- Base: `ubuntu:24.04`
+- Base: `ubuntu:24.04`, pinned by digest
+- Every package comes from one dated [Ubuntu snapshot](https://snapshot.ubuntu.com) (`UBUNTU_SNAPSHOT` in the `Dockerfile`), so a rebuild gives the same compiler and tools
 - `gcc-arm-none-eabi` **13.2.x** (project pin: ≥ 13.2), binutils, newlib
 - cmake, ninja, make, gcc, clang-tidy, clang-format, gdb-multiarch, git, jq
 - **OpenOCD** for flash/debug (pyOCD is Python — ruled out by project constraint)
-- No Python.
+- No Python tooling (`python3` is only there because clang-tidy and gdb depend on it)
 
 Build and smoke-check (cross-compile test runs at image build):
 
@@ -37,5 +38,5 @@ It caps container memory at half of host RAM and build jobs at one per 2 GiB of 
 
 ## Notes
 
-- CI runs the same image; the image name+tag is the environment lock.
+- **Versions:** each tag of this repo is one fixed set of tools. A project's CI checks out a tag and builds the image from it. To update the tools, change the digest and the snapshot date together, then tag a new version.
 - `arm-none-eabi-gcc` and `openocd` deliberately live ONLY here — the host machine carries neither.
